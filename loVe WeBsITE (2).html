@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jelly Loves Aloe Vera</title>
+  <meta name="description" content="A tiny love website to celebrate our 100-day streak." />
+  <style>
+    :root{
+      --bg: #0f1020;
+      --card: #141529;
+      --accent: #ff4d6d;
+      --accent-2:#ffd6e0;
+      --text: #f7f7fb;
+      --muted:#c9c9d6;
+      --ring: #f72585;
+      --glow: 0 0 48px rgba(255,77,109,.25), 0 0 120px rgba(247,37,133,.15);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 80% -10%, #1c1d38 0%, #0f1020 60%, #0b0b17 100%), var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    .container{max-width:960px; margin:0 auto; padding:24px}
+
+    /* Header */
+    header{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 0;}
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{width:44px; height:44px; border-radius:14px; background:linear-gradient(135deg, var(--accent), #f72585); box-shadow:var(--glow); display:grid; place-items:center; font-size:24px}
+    .brand h1{margin:0; font-size:20px; letter-spacing:.2px}
+    .tag{font-size:12px; color:var(--muted)}
+
+    /* Hero */
+    .hero{margin-top:14px; padding:32px; border:1px solid rgba(255,255,255,.06); background:linear-gradient(180deg, rgba(255,77,109,.08), transparent 40%), var(--card); border-radius:24px; position:relative; overflow:hidden; box-shadow: var(--glow);}
+    .hero-inner{display:grid; gap:12px; text-align:center}
+    .kicker{color:var(--accent-2); font-weight:700; letter-spacing:.18em; text-transform:uppercase; font-size:12px}
+    .title{font-size: clamp(28px, 4.6vw, 56px); line-height:1.08; margin:0}
+    .subtitle{color:var(--muted); margin: 4px 0 10px}
+    .streak-badge{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:999px; background:rgba(255,77,109,.12); border:1px solid rgba(255,77,109,.35); font-weight:700; box-shadow: var(--glow);}
+    .spark{filter:drop-shadow(0 0 8px rgba(255,77,109,.65))}
+
+    /* Card grid */
+    .grid{display:grid; grid-template-columns:repeat(12, 1fr); gap:16px; margin-top:18px}
+    .card{grid-column: span 12; background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.00)); border:1px solid rgba(255,255,255,.06); border-radius:22px; padding:18px 18px 16px;}
+    @media (min-width: 720px){ .card.span-7{grid-column: span 7} .card.span-5{grid-column: span 5} }
+    .card h3{margin:0 0 8px; font-size:18px}
+    .card p{margin:6px 0; color:var(--muted)}
+
+    .typewriter{min-height:30px; font-size:16px}
+
+    /* Timeline */
+    .timeline{display:grid; gap:10px; margin-top:10px}
+    .dot{width:10px; height:10px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 6px rgba(255,77,109,.15)}
+    .t-row{display:grid; grid-template-columns:16px 1fr; gap:12px; align-items:start}
+    .t-row h4{margin:0; font-size:15px}
+    .t-row p{margin:4px 0 0; color:var(--muted)}
+
+    /* Buttons */
+    .actions{display:flex; gap:12px; justify-content:center; margin-top:12px}
+    .btn{appearance:none; border:none; cursor:pointer; padding:12px 16px; border-radius:14px; font-weight:700; background:linear-gradient(135deg, var(--accent), #f72585); color:white; box-shadow: var(--glow); transition: transform .08s ease, filter .2s ease;}
+    .btn:active{transform: translateY(1px) scale(.99)}
+    .btn.ghost{background:transparent; color:var(--accent-2); border:1px dashed rgba(255,77,109,.5)}
+
+    /* Modal */
+    dialog{width:min(680px, 92vw); border:none; border-radius:20px; padding:0; background:var(--card); color:var(--text); box-shadow:0 20px 80px rgba(0,0,0,.55);}
+    dialog::backdrop{background:rgba(5,5,10,.6)}
+    .modal-head{padding:18px 18px 6px}
+    .modal-body{padding:0 18px 18px}
+
+    /* Floating hearts */
+    .hearts{pointer-events:none; position:fixed; inset:0; overflow:hidden}
+    .heart{position:absolute; font-size:16px; animation: floatUp linear forwards; opacity:.9; text-shadow:0 2px 10px rgba(0,0,0,.35);}
+    @keyframes floatUp{0%{ transform: translateY(0) translateX(0) scale(.8); opacity:.0 } 10%{ opacity:1 } 100%{ transform: translateY(-110vh) translateX(var(--x, 0)) scale(1.2); opacity:0 }}
+
+    footer{margin:28px 0 6px; text-align:center; color:var(--muted); font-size:12px}
+    a{color:var(--accent-2)}
+    code{background:#1b1c33; padding:.2em .35em; border-radius:6px}
+  </style>
+</head>
+<body>
+  <!-- 🔊 Background music: replace src with your file/URL of Rockabye -->
+  <audio id="bgm" src="C:\Users\ITZ ZEN x_x\Desktop\ME + ALOEVRA\rockabye.mp3" autoplay loop></audio>
+
+  <div class="hearts" aria-hidden="true" id="hearts"></div>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">💖</div>
+        <div>
+          <h1 id="brandTitle">Our 100-Day Streak</h1>
+          <div class="tag">Junayed (Jelly) × Alvy (Aloe Vera)</div>
+        </div>
+      </div>
+      <button class="btn ghost" id="shareBtn" title="Copy this page link">🔗 Share</button>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="kicker">For <span id="partnerName">Alvy (Aloe Vera)</span></div>
+        <h2 class="title">100 days, 100 stories — but with you, every single one is my favorite 💕</h2>
+        <p class="subtitle" id="subtitle">Since Class 5, we’ve been in love in our own little way. Today we hit day 100 of talking non-stop — and that means everything.</p>
+        <div class="streak-badge" aria-label="100 day streak badge">
+          <span class="spark">✨</span>
+          <span><span id="streakCount">100</span> Day Streak</span>
+          <span class="spark">✨</span>
+        </div>
+        <div class="actions">
+          <button class="btn" id="openSurprise">Open Surprise 🎁</button>
+          <button class="btn ghost" id="sendNote">Send a Love Note 💌</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <article class="card span-7">
+        <h3>Let me say this…</h3>
+        <p class="typewriter" id="typewriter"></p>
+        <p>
+          100 days is just a number, but our consistency, care, and laughs behind it are priceless.
+          Your smile, your moods, even your quiet moments — they’re the little constellations of my day.
+        </p>
+        <p><b>With you, my ordinary days turn special.</b></p>
+      </article>
+
+      <aside class="card span-5">
+        <h3>Our Tiny Timeline</h3>
+        <div class="timeline">
+          <div class="t-row">
+            <div class="dot"></div>
+            <div>
+              <h4>Day 1 — just friends 👋</h4>
+              <p>We chatted like two buddies, not knowing a whole universe was starting.</p>
+            </div>
+          </div>
+          <div class="t-row">
+            <div class="dot"></div>
+            <div>
+              <h4>Day 50 — love blooming</h4>
+              <p>Somewhere between jokes and late-night talks, we both started loving each other. A lot.</p>
+            </div>
+          </div>
+          <div class="t-row">
+            <div class="dot"></div>
+            <div>
+              <h4>Day 100 — today</h4>
+              <p>A promise: no matter how busy life gets, I’ll always find time to talk to you.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <article class="card span-12">
+        <h3>A Little Love Letter</h3>
+        <p id="loveLetter">
+          Dear <span id="dearName">Alvy</span>,<br/>
+          We’ve known each other since Class 5. I had fallen for you when I saw you for the first time. 
+          You always have a special place in my heart <3.
+          I always wanna be yours. And now we have completed our 100th streak.
+          This streak isn’t just a number; it’s our effort, our care, our giggles and our quiet corners — all added up.
+          Stay with me forever. Let’s make the rest of the road longer, softer, and sweeter. I love you sooo much alvy, I love you more than anything.
+          <br/>
+          — Yours, <b>Junayed (Jelly)</b> 💗
+        </p>
+      </article>
+    </div>
+
+    <footer>
+      Built with ❤ for our streak. Edit names in the SETTINGS below.
+    </footer>
+  </div>
+
+  <dialog id="modal">
+    <div class="modal-head">
+      <h3 style="margin:0">A tiny surprise ✨</h3>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--muted); margin-top:4px">If you smile right now, more 💗 will float up. Try it! 🙂</p>
+      <div class="actions" style="margin-top:6px">
+        <button class="btn" id="moreHearts">More Hearts 💗</button>
+        <form method="dialog"><button class="btn ghost">Close</button></form>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    /* =========================
+       🔧 Personalize here
+       ========================= */
+    const SETTINGS = {
+      partnerName: "Alvy (Aloe Vera)", // how to show on the page
+      dearName: "Alvy",                 // how to address inside the letter
+      yourSignature: "Junayed (Jelly)",
+      streakCount: 100,
+      customSubtitle: "Since Class 5, we’ve been in love in our own little way. Today we hit day 100 of talking non-stop — and that means everything.",
+      pageTitle: "Our 100-Day Streak"
+    };
+
+    // Apply settings
+    document.getElementById('partnerName').textContent = SETTINGS.partnerName;
+    document.getElementById('dearName').textContent = SETTINGS.dearName;
+    document.getElementById('streakCount').textContent = SETTINGS.streakCount;
+    document.getElementById('subtitle').textContent = SETTINGS.customSubtitle;
+    document.getElementById('brandTitle').textContent = SETTINGS.pageTitle;
+    document.title = SETTINGS.pageTitle + ' 💖';
+
+    /* =========================
+       ⌨️ Typewriter lines
+       ========================= */
+    const lines = [
+      `You’re my favorite notification.`,
+      `Little updates from you brighten everything.`,
+      `From friends to forever — that’s our story.`,
+      `We made it to 100. Now, to always. ♾️`
+    ];
+
+    const tw = document.getElementById('typewriter');
+    let li = 0, ci = 0, deleting = false;
+    function typeLoop(){
+      const current = lines[li];
+      if(!deleting){
+        tw.textContent = current.slice(0, ++ci);
+        if(ci === current.length){
+          deleting = true; setTimeout(typeLoop, 1200); return;
+        }
+        setTimeout(typeLoop, 26 + Math.random()*24);
+      } else {
+        tw.textContent = current.slice(0, --ci);
+        if(ci === 0){
+          deleting = false; li = (li+1) % lines.length;
+          setTimeout(typeLoop, 260);
+          return;
+        }
+        setTimeout(typeLoop, 18 + Math.random()*20);
+      }
+    }
+    typeLoop();
+
+    /* =========================
+       💗 Floating hearts
+       ========================= */
+    const hearts = document.getElementById('hearts');
+    function spawnHeart(x){
+      const e = document.createElement('div');
+      e.className = 'heart';
+      e.textContent = Math.random() > .85 ? '💘' : (Math.random() > .5 ? '💖' : '💗');
+      const left = (x ?? Math.random() * window.innerWidth);
+      e.style.left = left + 'px';
+      e.style.bottom = '-24px';
+      e.style.setProperty('--x', (Math.random()*160 - 80) + 'px');
+      e.style.animationDuration = (5 + Math.random()*3) + 's';
+      e.style.fontSize = (16 + Math.random()*18) + 'px';
+      hearts.appendChild(e);
+      setTimeout(() => e.remove(), 9000);
+    }
+    // Idle floaters
+    setInterval(()=>spawnHeart(), 900);
+    // Click to spawn more
+    document.addEventListener('click', (ev)=>{
+      for(let i=0;i<6;i++) setTimeout(()=>spawnHeart(ev.clientX + (Math.random()*60-30)), i*80);
+    });
+
+    /* =========================
+       🎁 Modal & actions
+       ========================= */
+    const modal = document.getElementById('modal');
+    document.getElementById('openSurprise').addEventListener('click', ()=>{
+      modal.showModal();
+      for(let i=0;i<14;i++) setTimeout(()=>spawnHeart(Math.random()*innerWidth), i*90);
+    });
+    document.getElementById('moreHearts').addEventListener('click', ()=>{
+      for(let i=0;i<20;i++) setTimeout(()=>spawnHeart(Math.random()*innerWidth), i*60);
+    });
+
+    /* =========================
+       💌 Copy a sweet note
+       ========================= */
+    const note = `100 days in! From Class 5 till now, you’ve been my peace and happiness. Today, tomorrow, always — I choose you 💗`;
+    document.getElementById('sendNote').addEventListener('click', async ()=>{
+      try{
+        await navigator.clipboard.writeText(note);
+        alert('Copied! Send it to her now 💌');
+      }catch{ alert('Copy failed. Please copy manually.'); }
+    });
+
+    /* =========================
+       🔗 Share link helper
+       ========================= */
+    document.getElementById('shareBtn').addEventListener('click', async ()=>{
+      const url = location.href;
+      try{
+        if(navigator.share){ await navigator.share({ title: document.title, text: 'For you 💖', url }); }
+        else{ await navigator.clipboard.writeText(url); alert('Link copied!'); }
+      }catch(e){ /* user cancelled */ }
+    });
+
+    /* =========================
+       🔊 Try to auto-play Rockabye politely
+       ========================= */
+    const bgm = document.getElementById('bgm');
+    function tryPlay(){ bgm.volume = 0.6; bgm.play().catch(()=>{/* some browsers need a user gesture */}); }
+    document.addEventListener('DOMContentLoaded', tryPlay);
+    document.addEventListener('click', tryPlay, { once:true });
+  </script>
+</body>
+</html>
